@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense & Budget Visualizer</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="balance-header">
+    <div class="header-left">
+      <h1>Expense & Budget Visualizer Ranir</h1>
+      <!-- Monthly summary label -->
+      <span id="month-label" class="month-label"></span>
+    </div>
+    <div class="header-right">
+      <div id="balance-display">
+        <span class="balance-label">Total Spent</span>
+        <span id="balance-amount" class="balance-amount">$0.00</span>
+      </div>
+      <!-- Dark/Light toggle -->
+      <button id="theme-toggle" class="btn-theme" aria-label="Toggle dark mode" title="Toggle dark/light mode">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </div>
+  </header>
+  <main class="app-layout">
+
+    <!-- Left Column -->
+    <section class="left-panel">
+
+      <!-- Add Transaction Form -->
+      <div class="card">
+        <h2>Add Transaction</h2>
+        <form id="transaction-form" novalidate>
+
+          <div class="form-group">
+            <label for="item-name">Item Name</label>
+            <input type="text" id="item-name" name="item-name"
+              placeholder="e.g. Coffee" autocomplete="off" />
+            <span class="error-msg" id="error-name" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="amount">Amount</label>
+            <input type="number" id="amount" name="amount"
+              placeholder="e.g. 5.00" min="0.01" step="0.01" />
+            <span class="error-msg" id="error-amount" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category">
+              <option value="">-- Select category --</option>
+              <!-- Default categories -->
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Fun">Fun</option>
+              <option value="Bills">Bills</option>
+              <option value="Healthcare">Healthcare</option>
+              <option value="Education">Education</option>
+              <!-- Custom categories injected here by JS -->
+            </select>
+            <span class="error-msg" id="error-category" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="btn-add">Add Transaction</button>
+        </form>
+      </div>
+
+      <!-- Add Custom Category -->
+      <div class="card">
+        <h2>Custom Categories</h2>
+        <div class="custom-cat-form">
+          <input type="text" id="new-category-input" placeholder="e.g. Health" maxlength="30" />
+          <button id="btn-add-category" class="btn-secondary">+ Add</button>
+        </div>
+        <span class="error-msg" id="error-custom-cat" aria-live="polite"></span>
+        <div id="custom-cat-list" class="custom-cat-list"></div>
+      </div>
+
+      <!-- Budget Limit -->
+      <div class="card">
+        <h2>Budget Limit</h2>
+        <div class="budget-form">
+          <input type="number" id="budget-input" placeholder="Set monthly limit e.g. 500"
+            min="0.01" step="0.01" />
+          <button id="btn-set-budget" class="btn-secondary">Set</button>
+        </div>
+        <p id="budget-status" class="budget-status"></p>
+      </div>
+
+    </section>
+
+    <!-- Right Column -->
+    <section class="right-panel">
+
+      <!-- Monthly Summary -->
+      <div class="card">
+        <div class="card-header-row">
+          <h2>Monthly Summary</h2>
+          <div class="month-nav">
+            <button id="btn-prev-month" class="btn-nav" aria-label="Previous month">&#8249;</button>
+            <span id="month-display" class="month-display"></span>
+            <button id="btn-next-month" class="btn-nav" aria-label="Next month">&#8250;</button>
+          </div>
+        </div>
+        <div id="monthly-summary" class="monthly-summary"></div>
+      </div>
+
+      <!-- Transaction List -->
+      <div class="card">
+        <div class="card-header-row">
+          <h2>Transactions</h2>
+          <div class="sort-controls">
+            <label for="sort-select" class="sort-label">Sort:</label>
+            <select id="sort-select" class="sort-select">
+              <option value="date-desc">Newest</option>
+              <option value="date-asc">Oldest</option>
+              <option value="amount-desc">Amount ↓</option>
+              <option value="amount-asc">Amount ↑</option>
+              <option value="category-asc">Category A–Z</option>
+            </select>
+          </div>
+        </div>
+        <ul id="transaction-list" aria-label="Transaction list"></ul>
+      </div>
+
+      <!-- Pie Chart -->
+      <div class="card chart-card">
+        <h2>Spending by Category</h2>
+        <div id="chart-container">
+          <canvas id="spending-chart" aria-label="Spending pie chart" role="img"></canvas>
+          <p id="chart-fallback" class="chart-fallback hidden">Chart unavailable — could not load charting library.</p>
+          <p id="chart-empty" class="chart-empty hidden">No data yet. Add a transaction to see the chart.</p>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
